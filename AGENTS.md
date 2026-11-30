@@ -15,27 +15,6 @@
 
 询问时需说明：要做什么、为什么做、影响范围；批量操作应整体说明后再询问。
 
-# 项目与环境事实
-
-## 资料分布（四层）
-
-1. **总体资料**：Windows 项目文件夹（项目需求、资料手册、工具），虚拟机内不可直接访问；使用时需用户拷入 `docs/` 或粘贴/截图到对话。
-2. **开发仓库**：vm-ubuntu 主机路径 `/home/rk3568/hzt_practise/simulate_Agv_move_vda5050`，受 git 管理（分支 main，远端 `git@github.com:JustCoder1109/simulate_Agv_move_vda5050.git`）。
-3. **开发容器**：`ros2_agv_vda5050`（见下节），`ros2_ws` 作为数据卷挂载，容器内路径 `/root/ros2_ws`。
-4. **目标板**：调试通过后将 `ros2_ws` 中的节点代码移植到板端（板型号/架构/ROS 版本待补充）。
-
-## 容器固定事实
-
-| 项 | 值 |
-|---|---|
-| 容器名 | `ros2_agv_vda5050` |
-| 镜像 | `docker.m.daocloud.io/osrf/ros:humble-desktop-full` |
-| ROS 发行版 | Humble（`ROS_DISTRO=humble`，容器内为用户 root） |
-| 网络 | host 模式，`DISPLAY=:0`，挂载 `/tmp/.X11-unix`（GUI 可用） |
-| 卷映射 | 宿主机 `ros2_ws` ↔ 容器 `/root/ros2_ws` |
-| 工具 | `ros2` CLI、`colcon`（/usr/bin/colcon）均可用 |
-| MCP | `.mcp.json` 已配置 atomicviz（http://127.0.0.1:3939/mcp） |
-
 常用命令模板：
 
 ```bash
@@ -48,8 +27,6 @@ docker exec ros2_agv_vda5050 bash -lc 'source /opt/ros/humble/setup.bash && sour
 
 echo "source /root/ros2_ws/install/setup.bash" >> ~/.bashrc
 ```
-
-容器重建方式见仓库 `README`（需先 `xhost +local:docker`）。
 
 ## 开发约定
 
