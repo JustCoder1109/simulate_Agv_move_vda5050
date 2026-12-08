@@ -16,3 +16,6 @@ docs/refs/
 .idea/
 *.swp
 .DS_Store
+
+# 脚本
+scripts/enter_container.sh
