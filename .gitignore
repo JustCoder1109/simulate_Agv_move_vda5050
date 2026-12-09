@@ -19,3 +19,6 @@ docs/refs/
 
 # 脚本
 scripts/enter_container.sh
+
+# 配置文件
+ros2_ws/src/pkg_agv_fms_control/pkg_agv_fms_control/config.yaml
